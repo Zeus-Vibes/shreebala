@@ -1,0 +1,330 @@
+/* ============ ADMISSIONS PAGE ============ */
+.admissions-page {
+    min-height: 100vh;
+    background: var(--gray-50);
+}
+
+.admissions-hero {
+    background: linear-gradient(135deg, var(--navy-900), var(--navy-700));
+    padding: 120px 0 60px;
+    text-align: center;
+}
+
+.admissions-hero h1 {
+    font-size: clamp(2rem, 4vw, 3rem);
+    color: var(--white);
+    margin-bottom: 12px;
+}
+
+.admissions-hero p {
+    color: rgba(255, 255, 255, 0.6);
+    font-size: 1rem;
+    max-width: 500px;
+    margin: 0 auto;
+}
+
+.admissions-hero-back {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    color: var(--gold-400);
+    font-size: 0.85rem;
+    font-weight: 600;
+    margin-bottom: 20px;
+    transition: color var(--transition-fast);
+}
+
+.admissions-hero-back:hover {
+    color: var(--white);
+}
+
+.admissions-body {
+    max-width: 900px;
+    margin: -30px auto 60px;
+    padding: 0 24px;
+    position: relative;
+    z-index: 1;
+}
+
+.admissions-form-card {
+    background: var(--white);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-xl);
+    overflow: hidden;
+}
+
+/* Progress Steps */
+.admissions-steps {
+    display: flex;
+    padding: 16px 20px;
+    border-bottom: 1px solid var(--gray-100);
+    overflow-x: auto;
+    scrollbar-width: none;
+    /* Firefox */
+}
+
+.admissions-steps::-webkit-scrollbar {
+    display: none;
+    /* Safari and Chrome */
+}
+
+.admissions-step {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 16px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--gray-400);
+    white-space: nowrap;
+    cursor: pointer;
+    transition: all var(--transition-fast);
+}
+
+.admissions-step.active {
+    color: var(--navy-900);
+}
+
+.admissions-step.completed {
+    color: var(--success);
+}
+
+.admissions-step-number {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.75rem;
+    font-weight: 700;
+    background: var(--gray-100);
+    color: var(--gray-400);
+    flex-shrink: 0;
+}
+
+.admissions-step.active .admissions-step-number {
+    background: var(--navy-800);
+    color: var(--white);
+}
+
+.admissions-step.completed .admissions-step-number {
+    background: var(--success);
+    color: var(--white);
+}
+
+.admissions-step-divider {
+    width: 30px;
+    height: 1px;
+    background: var(--gray-200);
+    flex-shrink: 0;
+}
+
+/* Form Sections */
+.admissions-form-body {
+    padding: 36px;
+}
+
+.admissions-section-title {
+    font-family: var(--font-heading);
+    font-size: 1.2rem;
+    color: var(--navy-900);
+    margin-bottom: 6px;
+}
+
+.admissions-section-desc {
+    font-size: 0.85rem;
+    color: var(--gray-400);
+    margin-bottom: 24px;
+}
+
+.admissions-form-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin-bottom: 24px;
+}
+
+.admissions-form-grid.three-col {
+    grid-template-columns: 1fr 1fr 1fr;
+}
+
+.admissions-form-grid .form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.admissions-form-grid .form-group.full-width {
+    grid-column: 1 / -1;
+}
+
+.admissions-form-grid .form-group label {
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: var(--gray-600);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.admissions-form-grid .form-group input,
+.admissions-form-grid .form-group select,
+.admissions-form-grid .form-group textarea {
+    padding: 12px 14px;
+    border: 1.5px solid var(--gray-200);
+    border-radius: var(--radius-sm);
+    font-size: 0.88rem;
+    color: var(--gray-700);
+    background: var(--gray-50);
+    transition: all var(--transition-fast);
+}
+
+.admissions-form-grid .form-group input:focus,
+.admissions-form-grid .form-group select:focus,
+.admissions-form-grid .form-group textarea:focus {
+    border-color: var(--gold-400);
+    background: var(--white);
+    box-shadow: 0 0 0 3px rgba(200, 149, 46, 0.1);
+}
+
+/* Radio group */
+.radio-group {
+    display: flex;
+    gap: 16px;
+    padding-top: 4px;
+}
+
+.radio-group label {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 0.85rem !important;
+    font-weight: 500 !important;
+    text-transform: none !important;
+    letter-spacing: 0 !important;
+    color: var(--gray-600) !important;
+    cursor: pointer;
+}
+
+.radio-group input[type="radio"] {
+    width: 16px;
+    height: 16px;
+    accent-color: var(--gold-500);
+}
+
+/* Photo upload */
+.photo-upload {
+    width: 100px;
+    height: 120px;
+    border: 2px dashed var(--gray-200);
+    border-radius: var(--radius-sm);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    cursor: pointer;
+    transition: all var(--transition-fast);
+    color: var(--gray-400);
+    font-size: 0.7rem;
+    text-align: center;
+}
+
+.photo-upload:hover {
+    border-color: var(--gold-400);
+    color: var(--gold-500);
+}
+
+.photo-upload-icon {
+    font-size: 1.5rem;
+}
+
+/* Checkbox */
+.checkbox-group {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 16px;
+    background: var(--gray-50);
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--gray-100);
+}
+
+.checkbox-group input[type="checkbox"] {
+    width: 18px;
+    height: 18px;
+    margin-top: 2px;
+    accent-color: var(--gold-500);
+    flex-shrink: 0;
+}
+
+.checkbox-group span {
+    font-size: 0.85rem;
+    color: var(--gray-600);
+    line-height: 1.6;
+}
+
+/* Navigation Buttons */
+.admissions-nav {
+    display: flex;
+    justify-content: space-between;
+    padding: 24px 36px;
+    border-top: 1px solid var(--gray-100);
+}
+
+.admissions-nav .btn {
+    min-width: 140px;
+}
+
+/* Success */
+.admissions-success {
+    text-align: center;
+    padding: 60px 36px;
+}
+
+.admissions-success-icon {
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    background: rgba(18, 183, 106, 0.1);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2.5rem;
+    margin: 0 auto 20px;
+}
+
+.admissions-success h2 {
+    font-size: 1.8rem;
+    color: var(--navy-900);
+    margin-bottom: 8px;
+}
+
+.admissions-success p {
+    color: var(--gray-500);
+    max-width: 400px;
+    margin: 0 auto;
+    line-height: 1.6;
+}
+
+@media (max-width: 768px) {
+    .admissions-form-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .admissions-form-grid.three-col {
+        grid-template-columns: 1fr;
+    }
+
+    .admissions-form-body {
+        padding: 24px 20px;
+    }
+
+    .admissions-nav {
+        padding: 20px;
+    }
+
+    .admissions-steps {
+        padding: 16px;
+    }
+}
